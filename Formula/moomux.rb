@@ -5,7 +5,7 @@
 class Moomux < Formula
   desc "A tmux session manager TUI"
   homepage "https://github.com/erickgnclvs/moomux"
-  version "0.6.106"
+  version "0.6.107"
   license "MIT"
 
   depends_on "afitzgerald/agent-usage/agent-usage" if OS.mac?
@@ -14,16 +14,16 @@ class Moomux < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.106/moomux_darwin_amd64.tar.gz"
-      sha256 "d2fb0a909a03f2e8d3c9e7719297385d24f052e441d5285991c8319c1e717e5e"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.107/moomux_darwin_amd64.tar.gz"
+      sha256 "cac981ba7e3ee3664c91c57ef05f4e5fdfb42b01ec2d27439b49255d531e6338"
 
       define_method(:install) do
         bin.install "moomux"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.106/moomux_darwin_arm64.tar.gz"
-      sha256 "57d39c50e603777796ffaa3915f95f1cade9beb802c2debddac874f77b82f764"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.107/moomux_darwin_arm64.tar.gz"
+      sha256 "0ffd0c7bcb112beed794591a51e13a64538db603413fe6a16796c1de007ff3aa"
 
       define_method(:install) do
         bin.install "moomux"
@@ -33,15 +33,15 @@ class Moomux < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.106/moomux_linux_amd64.tar.gz"
-      sha256 "0430e7753a3293b76bc2941fd050d9486be8cb3fa94718d9898701671a12da28"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.107/moomux_linux_amd64.tar.gz"
+      sha256 "e10569067e4c088816a675798710ce39487ccf1fe2cc403bae6e8f05ba094a69"
       define_method(:install) do
         bin.install "moomux"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.106/moomux_linux_arm64.tar.gz"
-      sha256 "389cf45fb80f4c0bff3ff1b06f77bf0a191f929821957bdb7c50745aed627952"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.107/moomux_linux_arm64.tar.gz"
+      sha256 "e34759f544ecd07000207059c3add76db0e077ff06cb1d1a36690b9e8f3cba0f"
       define_method(:install) do
         bin.install "moomux"
       end
