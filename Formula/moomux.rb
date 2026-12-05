@@ -5,7 +5,7 @@
 class Moomux < Formula
   desc "A tmux session manager TUI"
   homepage "https://github.com/erickgnclvs/moomux"
-  version "0.6.126"
+  version "0.6.127"
   license "MIT"
 
   depends_on "afitzgerald/agent-usage/agent-usage"
@@ -14,36 +14,56 @@ class Moomux < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.126/moomux_darwin_amd64.tar.gz"
-      sha256 "71a0c5e0bf03cb96e233ca0c4bdf1fa69fb445e198acaa1c42ca9cf1c8e3d85e"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.127/moomux_darwin_amd64.tar.gz"
+      sha256 "7b15fca4056f65e42cfee499c19d93e77ad6dd5d19f6e832f8e409095f1ec13d"
 
       define_method(:install) do
-        bin.install "moomux"
+        if OS.mac?
+          libexec.install "Moomux CLI.app"
+          bin.install_symlink libexec/"Moomux CLI.app/Contents/MacOS/moomux"
+        else
+          bin.install "moomux"
+        end
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.126/moomux_darwin_arm64.tar.gz"
-      sha256 "2e42a022f4fd2788a848f01931bb37fe19258b94bb9ac15d5b8e4631b52ab582"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.127/moomux_darwin_arm64.tar.gz"
+      sha256 "e420f21aa5f1451e2742409016d254b62464dc02d3863d31c6e343890c2829d4"
 
       define_method(:install) do
-        bin.install "moomux"
+        if OS.mac?
+          libexec.install "Moomux CLI.app"
+          bin.install_symlink libexec/"Moomux CLI.app/Contents/MacOS/moomux"
+        else
+          bin.install "moomux"
+        end
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.126/moomux_linux_amd64.tar.gz"
-      sha256 "29c03740cceab8d28b8400042aa9f2ed1d3ef19b2b8058038083ea5560ca43f6"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.127/moomux_linux_amd64.tar.gz"
+      sha256 "1baa7da96c77b6697a634bf082c90b3d72748171b052ed9d9cf510683d30ebd5"
       define_method(:install) do
-        bin.install "moomux"
+        if OS.mac?
+          libexec.install "Moomux CLI.app"
+          bin.install_symlink libexec/"Moomux CLI.app/Contents/MacOS/moomux"
+        else
+          bin.install "moomux"
+        end
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.126/moomux_linux_arm64.tar.gz"
-      sha256 "f9a86089c13e734ce7e0d011b8345f054a8f20fad0bbe882e555a54c4e6e8ef3"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.127/moomux_linux_arm64.tar.gz"
+      sha256 "5e5f444b78f34827edb9918ca4b40a6fb2b7eaa2da5cd26b0cb49a3c9e08bf8a"
       define_method(:install) do
-        bin.install "moomux"
+        if OS.mac?
+          libexec.install "Moomux CLI.app"
+          bin.install_symlink libexec/"Moomux CLI.app/Contents/MacOS/moomux"
+        else
+          bin.install "moomux"
+        end
       end
     end
   end
@@ -58,5 +78,10 @@ class Moomux < Formula
 
   test do
     system "#{bin}/moomux", "--version"
+    if OS.mac?
+      bundle = libexec/"Moomux CLI.app"
+      assert_equal (bundle/"Contents/MacOS/moomux").realpath, (bin/"moomux").realpath
+      system "/usr/bin/codesign", "--verify", "--strict", bundle
+    end
   end
 end
