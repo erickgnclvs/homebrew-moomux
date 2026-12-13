@@ -5,7 +5,7 @@
 class Moomux < Formula
   desc "Run coding agents in parallel git worktrees and tmux sessions"
   homepage "https://github.com/erickgnclvs/moomux"
-  version "0.6.153"
+  version "0.6.154"
   license "MIT"
 
   depends_on "afitzgerald/agent-usage/agent-usage"
@@ -14,8 +14,8 @@ class Moomux < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.153/moomux_darwin_amd64.tar.gz"
-      sha256 "b87f0dc26d7e43a611c21d3b0888b5ad772a6c6eee2fc93cff06184ba860603b"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.154/moomux_darwin_amd64.tar.gz"
+      sha256 "a60073b0aaa2a36df87a061ba3b07503e8960de684f0ca6debe97f5154893a52"
 
       define_method(:install) do
         if OS.mac?
@@ -27,8 +27,8 @@ class Moomux < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.153/moomux_darwin_arm64.tar.gz"
-      sha256 "975a82de8e10f18b22f1399fb720933643af4508d1787809264cb6cc80359f6d"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.154/moomux_darwin_arm64.tar.gz"
+      sha256 "a2a2d1a8bbc31c1b9e659dd5a69be4518511aea4a71aaad428faaf5d21c3deb3"
 
       define_method(:install) do
         if OS.mac?
@@ -43,8 +43,8 @@ class Moomux < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.153/moomux_linux_amd64.tar.gz"
-      sha256 "57a0d2f512f8ba5ac697bcdda0af74735b5b760b91f0742f35bf2a5ce957ab3f"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.154/moomux_linux_amd64.tar.gz"
+      sha256 "dc50fabcf170db3e4ad398a4556e400d694c535305d1e3953ef3b6fe713f5f9f"
       define_method(:install) do
         if OS.mac?
           libexec.install "Moomux CLI.app"
@@ -55,8 +55,8 @@ class Moomux < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.153/moomux_linux_arm64.tar.gz"
-      sha256 "0a5cbe0f6a47f03099a61c0d6abbecd2539a36114502ea5a8c9574e323d0e85a"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.154/moomux_linux_arm64.tar.gz"
+      sha256 "2e4f280d3c0cfb95c44f43d3ee4ad9ca7eede2fb77dda94ec090eac221a2c314"
       define_method(:install) do
         if OS.mac?
           libexec.install "Moomux CLI.app"
