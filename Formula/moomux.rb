@@ -4,7 +4,7 @@
 class Moomux < Formula
   desc "Run coding agents in parallel git worktrees and tmux sessions"
   homepage "https://github.com/erickgnclvs/moomux"
-  version "0.6.175"
+  version "0.6.176"
   license "MIT"
 
   depends_on "afitzgerald/agent-usage/agent-usage"
@@ -13,23 +13,23 @@ class Moomux < Formula
 
   on_macos do
     on_intel do
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.175/moomux_darwin_amd64.tar.gz"
-      sha256 "c718692000eebeedcb0a6471e20af463c37dd2d656154f8fa8d6564d4e227f51"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.176/moomux_darwin_amd64.tar.gz"
+      sha256 "beb8525b046b7032e4b8c515657b28117fc1329043e0bef4f06e6b938aacdbf3"
     end
     on_arm do
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.175/moomux_darwin_arm64.tar.gz"
-      sha256 "e3a61369964f29c0b717da655a4534b7acae987172e3a9561b979a8d19a8b1ef"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.176/moomux_darwin_arm64.tar.gz"
+      sha256 "fa263bbc09c55e5b3d426c22a08c23831fa1f23b29baaa7962d157db32149e43"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.175/moomux_linux_amd64.tar.gz"
-      sha256 "d4304f06c1f8825957ce6bf43263d83f0c56e001a16ed5a1a4301bbbadc0e290"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.176/moomux_linux_amd64.tar.gz"
+      sha256 "051aa8ffcf3313b12841b57953fe7ab62cc2ccc1bbf9db0b10c18486d5c038a4"
     end
     on_arm do
-      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.175/moomux_linux_arm64.tar.gz"
-      sha256 "c05c69e32fad008a74995c68158715fe0d5e3694b00665caa2593d92e027fd3f"
+      url "https://github.com/erickgnclvs/moomux/releases/download/v0.6.176/moomux_linux_arm64.tar.gz"
+      sha256 "e73fe238d2e4ec047eb0caa47de7ef80784c8ddb96ca3a5d2389e51c5ee97463"
     end
   end
 
